@@ -1,3 +1,4 @@
 -Q spec AizelinAuction
 spec/Auction.v
 spec/TestAuction.v
+spec/AuctionImpl.v
