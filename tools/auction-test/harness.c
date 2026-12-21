@@ -1,4 +1,4 @@
-/* Banc d'essai de l'enchère : le C engendré par le back-end ToCString de bedrock2 (src/auction.gen.c) tourne en RV32IM sous QEMU (ou, sans QEMU, nativement avec -DHOST)
+/* Banc d'essai de l'enchère : le C engendré par le back-end ToCString de bedrock2 (src/auction.gen.c) tourne en RV32IM sous QEMU système (run.sh), sous qemu-user (run-user.sh, -DUSER_ECALL) ou, sans QEMU, nativement (-DHOST)
    sur 6000 enchères pseudo-aléatoires (0 à 12 offres, égalités fréquentes, montants proches de 2^32, réserve variée) ;
    chaque ligne imprime l'enchère, les 3 mots de sortie de [auc_clear] (drapeau, position, prix). Comparé à ref.py (spécification). */
 #include "../../src/auction.gen.c"
@@ -6,6 +6,15 @@
 #ifdef HOST
 #include <stdio.h>
 static void putc_(char c) { putchar(c); }
+#elif defined(USER_ECALL)
+/* qemu-user : écriture par appel système Linux RV32 (write = 64) */
+static void putc_(char c) {
+  register long a0 __asm__("a0") = 1;
+  register const char *a1 __asm__("a1") = &c;
+  register long a2 __asm__("a2") = 1;
+  register long a7 __asm__("a7") = 64;
+  __asm__ volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a7) : "memory");
+}
 #else
 #define UART (*(volatile uint8_t *)0x10000000)
 static void putc_(char c) { UART = (uint8_t)c; }
