@@ -97,3 +97,22 @@ Proof. unfold flat_b. induction l as [|o t IH]; cbn [flat_map length]; [reflexiv
 Lemma put_addr (a : word) r :
   Zmod.add a (Zmod.mul (W r) (bits.of_Z 32 8)) = Zmod.add a (bits.of_Z 32 (4 * Z.of_nat (2 * r))).
 Proof. unfold W. rewrite Nat2Z.inj_mul. ZnWords. Qed.
+
+Lemma or_cond q b r : (Z.of_nat q < 2 ^ 32)%Z -> (Z.of_nat b < 2 ^ 32)%Z -> (Z.of_nat r < 2 ^ 32)%Z ->
+  (Zmod.unsigned (Zmod.or (if Zmod.eqb (W q) (Zmod.of_Z (2 ^ 32) 0) then (1%Zmod : word) else (0%Zmod : word))
+                          (if (Zmod.unsigned (W b) <? Zmod.unsigned (W r))%Z then (1%Zmod : word) else (0%Zmod : word))) <> 0
+   <-> (Nat.eqb q 0 || Nat.ltb b r)%bool = true)%Z.
+Proof.
+  intros Hq Hb Hr. change (Zmod.of_Z (2 ^ 32) 0) with (W 0). rewrite (W_eqb q 0 Hq) by (cbn; lia).
+  rewrite W_ltb by assumption.
+  destruct (Nat.eqb q 0), (Nat.ltb b r); vm_compute; split; intros; congruence.
+Qed.
+
+Lemma or_cond0 q b r : (Z.of_nat q < 2 ^ 32)%Z -> (Z.of_nat b < 2 ^ 32)%Z -> (Z.of_nat r < 2 ^ 32)%Z ->
+  Zmod.unsigned (Zmod.or (if Zmod.eqb (W q) (Zmod.of_Z (2 ^ 32) 0) then (1%Zmod : word) else (0%Zmod : word))
+                         (if (Zmod.unsigned (W b) <? Zmod.unsigned (W r))%Z then (1%Zmod : word) else (0%Zmod : word))) = 0%Z
+   -> (Nat.eqb q 0 || Nat.ltb b r)%bool = false.
+Proof.
+  intros Hq Hb Hr H0. destruct ((Nat.eqb q 0 || Nat.ltb b r)%bool) eqn:E; [|reflexivity].
+  exfalso. pose proof (proj2 (or_cond q b r Hq Hb Hr) E) as H1. apply H1. exact H0.
+Qed.

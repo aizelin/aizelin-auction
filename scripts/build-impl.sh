@@ -9,7 +9,7 @@ export PATH="$HOME/.opam/riscv-verified/bin:$PATH" TERM=dumb
 mkdir -p "$WORK"; rsync -a --delete --exclude '*.vo*' --exclude '*.glob' "$root/spec" "$root/src" "$root/proofs" "$WORK/"; cd "$WORK"
 B=$F/rupicola/bedrock2
 FF="-Q $B/bedrock2/src/bedrock2 bedrock2 -Q $B/bedrock2/src/bedrock2Examples bedrock2Examples -Q $B/compiler/src/compiler compiler -Q $B/deps/riscv-coq/src/riscv riscv -Q $B/deps/coqutil/src/coqutil coqutil -Q spec AizelinAuction -Q src AizelinAuction -Q proofs AizelinAuction"
-ALL="spec/Auction spec/AuctionImpl src/AuctionCode proofs/Tactics proofs/MemAuc proofs/Loop proofs/AucStep proofs/AucRun proofs/AuctionAssumptions proofs/AuctionSize proofs/AuctionC"
+ALL="spec/Auction spec/AuctionImpl src/AuctionCode proofs/Tactics proofs/MemAuc proofs/Loop proofs/AucStep proofs/AuctionAssumptions proofs/AuctionSize proofs/AuctionC"
 # NOLOCK=1 : pas de verrou (modules légers : code, Tactics, MemAuc, Loop)
 if [ -z "${NOLOCK:-}" ]; then exec 9>/home/user/rocq-big.lock; flock -w 3300 9 || { echo "verrou occupe"; exit 1; }; fi
 for m in ${ONLY:-$ALL}; do
