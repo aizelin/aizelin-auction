@@ -26,9 +26,9 @@ if [ ! -x obj/sim ] || [ "${REBUILD:-0}" = 1 ]; then
     "$lib/FIFO2.v" "$lib/SizedFIFO.v" "$lib/RegFile.v" > build.log 2>&1 || { tail -20 build.log; exit 1; }
 fi
 start=$(date +%s)
-./obj/sim +lo=$lo +hi=$hi +flag=$flag +cycles=$CYCLES > sim.out
+./obj/sim +lo=$lo +hi=$hi +flag=$flag +cycles=$CYCLES > sim.out  # le banc de $RV arrête la simulation après $CYCLES cycles
 grep '^S ' sim.out | cut -c3- > got.txt
-echo "simulation : $(( $(date +%s) - start )) s, $(grep '^CYCLES' sim.out | cut -d' ' -f2) cycles"
+echo "simulation : $(( $(date +%s) - start )) s, $CYCLES cycles"
 python3 "$root/tools/auction-test/ref.py" $NEV | python3 "$root/tools/auction-rtl/refhash.py" > want.txt
 if cmp -s got.txt want.txt; then echo "RTL : $NEV encheres, condenses identiques a la specification ($(wc -l < got.txt) points de controle)"
 else echo "ECART"; diff got.txt want.txt | head; exit 1; fi
