@@ -4,3 +4,4 @@ spec/TestAuction.v
 spec/AuctionImpl.v
 spec/Uniform.v
 spec/TestUniform.v
+spec/UniformImpl.v
