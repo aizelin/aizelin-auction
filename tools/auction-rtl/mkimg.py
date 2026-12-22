@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Usage : mkimg.py harnais.bin code.out sortie_dir [base=0x2000]
-Superpose les mots machine du binaire prouvé (sortie Rocq de AuctionSize.v : « = [n; n; ...] ») à BASE dans l'image du harnais
+Superpose les mots machine du binaire du compilateur prouvé (sortie Rocq de AuctionSize.v : « = [n; n; ...] ») à BASE dans l'image du harnais
 et écrit program0..3.hex (un octet par ligne et par banque, comme les tests d'architecture)."""
 import re, sys
 b = bytearray(open(sys.argv[1], "rb").read())

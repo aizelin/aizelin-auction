@@ -26,7 +26,7 @@
 `bash tools/auction-test/run.sh` (WSL : python3 ; riscv64-unknown-elf-gcc et qemu-system-riscv32, sinon gcc de l'hôte) : le C engendré par le back-end `ToCString` de bedrock2 (`src/auction.gen.c`, `proofs/AuctionC.v`) est exécuté sur 6 000 enchères pseudo-aléatoires (0 à 12 offres, égalités fréquentes, montants proches de 2^32, réserve variée ; 4 874 ventes, 1 126 sans vente) ; les sorties sont identiques à celles de `tools/auction-test/ref.py` (spécification `clear` en Python). 
 `bash tools/auction-test/run-user.sh` (WSL ou Linux : python3, riscv64-unknown-elf-gcc, `qemu-riscv32` du paquet qemu-user ; variables `RISCV_PREFIX`, `QEMU_USER`, `TIMEOUT`) fait la même comparaison avec le binaire RV32IM compilé (`-march=rv32im_zicsr -mabi=ilp32 -O1 -mno-relax`) exécuté par qemu-user : la sortie passe par l'appel système Linux `write` (`-DUSER_ECALL` dans `harness.c`) et `_start` est minimal. Résultat : 6 000 enchères identiques à `ref.py`.
 
-**Ce que cela vérifie** : que le C engendré, compilé en RV32IM, calcule les mêmes sorties que la spécification Python sur ces 6 000 enchères ; la sémantique des instructions RV32IM utilisées (division, multiplication, comparaisons non signées) est celle du simulateur qemu, indépendant de la preuve.
+**Ce que cela vérifie** : que le C engendré, compilé en RV32IM, calcule les mêmes sorties que la spécification Python sur ces 6 000 enchères ; la sémantique des instructions RV32IM utilisées (multiplication, comparaisons non signées) est celle du simulateur qemu, indépendant de la preuve.
 **Ce que cela ne vérifie pas** : ni le binaire produit par le compilateur prouvé de bedrock2 (le binaire testé vient de gcc à partir du C engendré ; celui du compilateur prouvé est exécuté sur le RTL, `tools/auction-rtl`), ni la couverture de tous les cas (échantillon pseudo-aléatoire), ni l'interface mémoire ou l'UART du matériel (qemu-user n'a ni machine ni périphérique), ni la sémantique privilégiée. Sans qemu-user ni QEMU système, `run.sh` se replie sur une exécution native (`-DHOST`), qui ne vérifie pas RV32IM.
 
 ## Exécution sur le RTL
@@ -38,5 +38,5 @@ Sortie de `proofs/AuctionC.v` (`auction_c_out.out`, dans le dossier de travail d
 ## Limites
 - **Bornes de 32 bits** : montants, réserve et nombre d'offres < 2^32 (hypothèses des théorèmes).
 - **Sortie** : le gagnant est désigné par sa position ; l'identité de l'enchérisseur n'est pas lue par le code.
-- **Base de confiance** : le raffinement porte sur la sémantique bedrock2 puis sur le compilateur prouvé ; l'exécution sur le RTL et le test croisé sont des tests (6 000 enchères), non une preuve de l'exécution matérielle du binaire.
+- **Base de confiance** : les théorèmes portent sur la sémantique bedrock2. Le théorème de correction du compilateur prouvé n'est pas instancié sur ces fonctions : aucun théorème ne porte sur le binaire RV32IM (placement, pile). L'exécution sur le RTL et le test croisé sont des tests (6 000 enchères), non une preuve de l'exécution matérielle du binaire.
 - **Modèle** : entiers naturels, offres dans l'ordre d'arrivée, pas d'engagement cryptographique.

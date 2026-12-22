@@ -2,7 +2,7 @@
 # Usage : bash tools/auction-test/run.sh  (WSL ; python3 ; riscv64-unknown-elf-gcc + qemu-system-riscv32, sinon gcc de l'hôte)
 # Prérequis : src/auction.gen.c (engendré par proofs/AuctionC.v, redirection auction_c_out).
 # Sans QEMU : exécution native du même C (-DHOST), qui ne vérifie pas la sémantique RV32IM ; tools/auction-rtl/run.sh exécute
-# alors le binaire RV32IM prouvé sur le RTL.
+# alors le binaire RV32IM du compilateur prouvé sur le RTL.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 d=$(mktemp -d)
