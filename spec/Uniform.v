@@ -161,6 +161,24 @@ Proof.
     unfold t in Hgt. rewrite nth_overflow in Hgt by exact Hov. lia.
 Qed.
 
+(* ---------- Plus petit prix d'équilibre ---------- *)
+(* Équilibre au sens usuel : au plus [K] offres strictement au-dessus de [p] ; au-dessus de la réserve, les [K] unités
+   trouvent preneur à [p].  Ces prix forment en général un intervalle : [clearing] en retient le minimum. *)
+Definition equilibrium (K r : nat) (l : list bid) (p : nat) : Prop :=
+  r <= p /\ above p l <= K /\ (p = r \/ K <= atleast p l).
+
+Theorem uprice_least_equilibrium : forall K r l,
+  equilibrium K r l (uprice K r l) /\ (forall p, equilibrium K r l p -> uprice K r l <= p).
+Proof.
+  intros K r l. destruct (uprice_clearing K r l) as (Hr & Ha & Hc). split.
+  - split; [exact Hr|]. split; [exact Ha|]. destruct Hc; [left; assumption|right; lia].
+  - intros p (Pr & Pa & _). destruct Hc as [Hc|Hc]; [rewrite Hc; exact Pr|].
+    destruct (Nat.le_gt_cases (uprice K r l) p) as [|Hlt]; [assumption|]. exfalso.
+    assert (atleast (uprice K r l) l <= above p l).
+    { apply cnt_mono. intros a E. apply Nat.leb_le in E. apply Nat.ltb_lt. lia. }
+    lia.
+Qed.
+
 (* ---------- Rangs ---------- *)
 Definition val (l : list bid) (j : nat) : nat :=
   match nth_error l j with Some b => amt b | None => 0 end.

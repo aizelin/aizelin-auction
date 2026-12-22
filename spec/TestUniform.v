@@ -35,7 +35,13 @@ Proof. vm_compute. reflexivity. Qed.
 Example u_reduction : gain 1 10 [B 1 10; B 1 0; B 2 8] = 10.
 Proof. vm_compute. reflexivity. Qed.
 
+(* Les prix d'équilibre ne sont pas uniques : une unité, offres 5 et 9, tout prix de 5 à 9 équilibre le marché. *)
+Example u_interval : equilibrium 1 0 [B 1 5; B 2 9] 5 /\ equilibrium 1 0 [B 1 5; B 2 9] 7
+  /\ equilibrium 1 0 [B 1 5; B 2 9] 9 /\ uprice 1 0 [B 1 5; B 2 9] = 5.
+Proof. unfold equilibrium. vm_compute. repeat split; auto using le_n, le_S, le_0_n. Qed.
+
 Print Assumptions uprice_clearing.
+Print Assumptions uprice_least_equilibrium.
 Print Assumptions clearing_unique.
 Print Assumptions supply.
 Print Assumptions no_waste.
