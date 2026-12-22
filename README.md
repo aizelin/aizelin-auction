@@ -2,7 +2,7 @@
 
 **Français** · [English](README.en.md)
 
-Projet 5 d'Aizelin : enchère scellée au second prix (Vickrey), un objet, prix de réserve, prouvée en Rocq. Licence [Apache-2.0](LICENSE).
+Projet 5 d'Aizelin : enchère scellée au second prix (Vickrey), un objet, prix de réserve, et variante à prix uniforme pour K unités, prouvées en Rocq. Licence [Apache-2.0](LICENSE).
 
 ## État
 `spec/Auction.v` : spécification déclarative (`valid`), exécutable `clear` et preuves, sans axiome (`spec/TestAuction.v` vérifie `Print Assumptions`) :
@@ -17,6 +17,15 @@ Projet 5 d'Aizelin : enchère scellée au second prix (Vickrey), un objet, prix 
 
 Jalon 2, implantation bedrock2 (RV32IM, sans axiome, détails dans [docs/implantation.md](docs/implantation.md)) : `auc_clear` (`src/AuctionCode.v`) balaie les offres en un passage (`auc_step`, `auc_scan`) ; `auc_clear_ok` (`proofs/AucStep.v`) : la mémoire finale contient le codage de `clear r l` (drapeau, position du gagnant, prix). 140 instructions (560 octets) ; test croisé de 6 000 enchères, RV32IM sous qemu-user ou QEMU système (`tools/auction-test`) et exécution du binaire prouvé sur le RTL (`tools/auction-rtl`).
 
+Jalon 4, prix uniforme pour K objets identiques, une unité par offre (`spec/Uniform.v`, sans axiome, `spec/TestUniform.v`) : les K meilleures offres atteignant la réserve gagnent (égalité : la plus ancienne) et paient la (K+1)-ième offre, ou la réserve si elle est plus haute.
+- `uprice_clearing`, `clearing_unique` : le prix est l'unique prix d'équilibre du marché à partir de la réserve.
+- `supply`, `no_waste` : au plus K gagnants ; s'il reste une unité, toute offre atteignant la réserve gagne.
+- `winner_pays`, `loser_below` : un gagnant ne paie pas plus que son offre ; un perdant (réserve atteinte) n'a pas offert plus que le prix.
+- `efficient` : la somme des offres gagnantes est maximale parmi les attributions d'au plus K unités à des offres atteignant la réserve.
+- `utruthful`, `utruthful_nonneg` : pour un enchérisseur à une seule offre, la sincérité est une stratégie dominante.
+- `uclear_one` : K = 1 redonne `clear`.
+- Contre-exemple (`u_reduction`) : un enchérisseur qui demande deux unités gagne à réduire sa demande.
+
 ## Modèle
 Offres `(enchérisseur, montant)` en entiers naturels, dans l'ordre d'arrivée ; le gagnant est désigné par sa position dans la liste. Égalité : la première offre maximale gagne. Réserve atteinte : montant ≥ réserve.
 
@@ -24,7 +33,7 @@ Offres `(enchérisseur, montant)` en entiers naturels, dans l'ordre d'arrivée ;
 Spécification et preuves : `bash scripts/build.sh` (Rocq 9.2, switch opam `riscv-verified`, sous `scripts/rocq-guard.py`).
 
 ## Limites
-Un objet, une offre par position (pas de collusion ni de fausses identités), pas d'engagement cryptographique des offres scellées, implantation limitée aux montants, réserve et nombre d'offres < 2^32 (détails dans [docs/implantation.md](docs/implantation.md)).
+Offres traitées indépendamment (pas de collusion ni de fausses identités ; la vérité du prix uniforme suppose une seule offre par enchérisseur), pas d'engagement cryptographique des offres scellées, implantation limitée à l'enchère à un objet et aux montants, réserve et nombre d'offres < 2^32 (détails dans [docs/implantation.md](docs/implantation.md)).
 
 ## Licence
 [Apache License 2.0](LICENSE) : usage libre, y compris commercial ; licence de brevets incluse.
