@@ -26,6 +26,8 @@ Milestone 4, uniform price for K identical items, one unit per bid (`spec/Unifor
 - `uclear_one`: K = 1 gives back `clear`.
 - Counterexample (`u_reduction`): a bidder demanding two units gains by reducing its demand.
 
+bedrock2 implementation of the uniform price (axiom-free): `uni_clear` (`src/UniformCode.v`) counts the rank of each bid by scanning the list (quadratic time); `uni_clear_ok` (`proofs/UniformStep.v`): the final memory holds the price `uprice K r l` and, for each bid, the flag `wins K r l j`. 230 instructions (920 bytes); cross-test on 6,000 auctions, RV32IM under qemu-user (`tools/uniform-test`).
+
 ## Model
 Bids `(bidder, amount)` in natural numbers, in arrival order; the winner is designated by its position in the list. Ties: the first maximal bid wins. Reserve met: amount ≥ reserve.
 
@@ -33,7 +35,7 @@ Bids `(bidder, amount)` in natural numbers, in arrival order; the winner is desi
 Specification and proofs: `bash scripts/build.sh` (Rocq 9.2, opam switch `riscv-verified`, under `scripts/rocq-guard.py`).
 
 ## Limits
-Bids are treated independently (no collusion or false identities; uniform-price truthfulness assumes one bid per bidder), no cryptographic commitment of the sealed bids, the implementation is limited to the single-item auction and to amounts, reserve and bid count < 2^32 (details in [docs/implantation.en.md](docs/implantation.en.md)).
+Bids are treated independently (no collusion or false identities; uniform-price truthfulness assumes one bid per bidder), no cryptographic commitment of the sealed bids, the implementations are limited to amounts, reserve, bid and unit counts < 2^32, the uniform-price binary has not run on the RTL (details in [docs/implantation.en.md](docs/implantation.en.md)).
 
 ## License
 [Apache License 2.0](LICENSE): free use, commercial included; patent grant included.

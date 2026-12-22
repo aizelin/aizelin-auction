@@ -26,6 +26,8 @@ Jalon 4, prix uniforme pour K objets identiques, une unité par offre (`spec/Uni
 - `uclear_one` : K = 1 redonne `clear`.
 - Contre-exemple (`u_reduction`) : un enchérisseur qui demande deux unités gagne à réduire sa demande.
 
+Implantation bedrock2 du prix uniforme (sans axiome) : `uni_clear` (`src/UniformCode.v`) compte le rang de chaque offre par un balayage de la liste (temps quadratique) ; `uni_clear_ok` (`proofs/UniformStep.v`) : la mémoire finale contient le prix `uprice K r l` et, pour chaque offre, le drapeau `wins K r l j`. 230 instructions (920 octets) ; test croisé de 6 000 enchères, RV32IM sous qemu-user (`tools/uniform-test`).
+
 ## Modèle
 Offres `(enchérisseur, montant)` en entiers naturels, dans l'ordre d'arrivée ; le gagnant est désigné par sa position dans la liste. Égalité : la première offre maximale gagne. Réserve atteinte : montant ≥ réserve.
 
@@ -33,7 +35,7 @@ Offres `(enchérisseur, montant)` en entiers naturels, dans l'ordre d'arrivée ;
 Spécification et preuves : `bash scripts/build.sh` (Rocq 9.2, switch opam `riscv-verified`, sous `scripts/rocq-guard.py`).
 
 ## Limites
-Offres traitées indépendamment (pas de collusion ni de fausses identités ; la vérité du prix uniforme suppose une seule offre par enchérisseur), pas d'engagement cryptographique des offres scellées, implantation limitée à l'enchère à un objet et aux montants, réserve et nombre d'offres < 2^32 (détails dans [docs/implantation.md](docs/implantation.md)).
+Offres traitées indépendamment (pas de collusion ni de fausses identités ; la vérité du prix uniforme suppose une seule offre par enchérisseur), pas d'engagement cryptographique des offres scellées, implantation limitée aux montants, réserve, nombres d'offres et d'unités < 2^32, binaire du prix uniforme non exécuté sur le RTL (détails dans [docs/implantation.md](docs/implantation.md)).
 
 ## Licence
 [Apache License 2.0](LICENSE) : usage libre, y compris commercial ; licence de brevets incluse.
