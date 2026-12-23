@@ -1,8 +1,27 @@
+<div align="center">
+
 # aizelin-auction
 
 **Français** · [English](README.md)
 
-Projet 5 d'Aizelin : enchère scellée au second prix (Vickrey), un objet, prix de réserve, et variante à prix uniforme pour K unités, prouvées en Rocq. Licence [Apache-2.0](LICENSE).
+**Une enchère sous pli au second prix, prouvée en Rocq.**<br/>
+Un seul résultat possible, et miser sa vraie valeur est la meilleure stratégie. Aussi K objets à prix uniforme.
+
+[![Licence : Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
+![Rocq: 9.2](https://img.shields.io/badge/Rocq-9.2-c2410c)
+![RV32IM: bedrock2](https://img.shields.io/badge/RV32IM-bedrock2-283272)
+
+[Comment ça marche](#comment-ça-marche) · [État](#état) · [Modèle](#modèle) · [Compilation](#compilation) · [Limites](#limites)
+
+</div>
+
+---
+
+## Comment ça marche
+
+<p align="center">
+  <img alt="aizelin-auction : les offres sous pli vont à une spécification au résultat prouvé unique et sincère ; le code bedrock2 est prouvé la calculer ; le binaire n'est pas couvert par les théorèmes" src="docs/img/how-it-works.fr.svg" width="640">
+</p>
 
 ## État
 `spec/Auction.v` : spécification déclarative (`valid`), exécutable `clear` et preuves, sans axiome (`spec/TestAuction.v` vérifie `Print Assumptions`) :

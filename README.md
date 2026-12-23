@@ -1,8 +1,27 @@
+<div align="center">
+
 # aizelin-auction
 
 [Français](README.fr.md) · **English**
 
-Aizelin project 5: proved sealed-bid second-price (Vickrey) auction, single item, reserve price, and uniform-price variant for K units, in Rocq. License: [Apache-2.0](LICENSE).
+**A sealed-bid second-price auction, proved in Rocq.**<br/>
+One result only, and bidding your true value is the best strategy. Also K identical items at a uniform price.
+
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+![Rocq: 9.2](https://img.shields.io/badge/Rocq-9.2-c2410c)
+![RV32IM: bedrock2](https://img.shields.io/badge/RV32IM-bedrock2-283272)
+
+[How it works](#how-it-works) · [Status](#status) · [Model](#model) · [Building](#building) · [Limits](#limits)
+
+</div>
+
+---
+
+## How it works
+
+<p align="center">
+  <img alt="aizelin-auction: sealed bids go to a specification proved unique and truthful; the bedrock2 code is proved to compute it; the binary is not covered by the theorems" src="docs/img/how-it-works.en.svg" width="640">
+</p>
 
 ## Status
 `spec/Auction.v`: declarative specification (`valid`), executable `clear` and proofs, axiom-free (`spec/TestAuction.v` checks `Print Assumptions`):
