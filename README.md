@@ -1,41 +1,41 @@
 # aizelin-auction
 
-**Français** · [English](README.en.md)
+[Français](README.fr.md) · **English**
 
-Projet 5 d'Aizelin : enchère scellée au second prix (Vickrey), un objet, prix de réserve, et variante à prix uniforme pour K unités, prouvées en Rocq. Licence [Apache-2.0](LICENSE).
+Aizelin project 5: proved sealed-bid second-price (Vickrey) auction, single item, reserve price, and uniform-price variant for K units, in Rocq. License: [Apache-2.0](LICENSE).
 
-## État
-`spec/Auction.v` : spécification déclarative (`valid`), exécutable `clear` et preuves, sans axiome (`spec/TestAuction.v` vérifie `Print Assumptions`) :
-- `clear_valid`, `clear_unique` : `clear` satisfait la spécification, qui détermine le résultat.
-- `feasible`, `winner_highest` : un seul gagnant, offre de la liste ; offre maximale, la plus ancienne en cas d'égalité.
-- `no_sale_iff` : pas de vente exactement quand toutes les offres sont sous la réserve.
-- `price_second` : prix = max(réserve, plus haute des autres offres) ; au plus l'offre du gagnant, au moins la réserve.
-- `budget` : la réserve ≤ recette du vendeur ≤ offre du gagnant. « Recette = prix » et « les perdants ne paient rien » tiennent à la définition des paiements (`payment`) : ce ne sont pas des résultats sur `clear`.
-- `truthful`, `truthful_nonneg` : offrir sa vraie valeur est une stratégie dominante, d'utilité jamais négative.
+## Status
+`spec/Auction.v`: declarative specification (`valid`), executable `clear` and proofs, axiom-free (`spec/TestAuction.v` checks `Print Assumptions`):
+- `clear_valid`, `clear_unique`: `clear` meets the specification, which determines the result.
+- `feasible`, `winner_highest`: a single winner, a bid of the list; a maximal bid, the earliest one on ties.
+- `no_sale_iff`: no sale exactly when every bid is below the reserve.
+- `price_second`: price = max(reserve, highest other bid); at most the winner's bid, at least the reserve.
+- `budget`: reserve ≤ seller revenue ≤ the winner's bid. "Revenue = price" and "losers pay nothing" hold by the definition of payments (`payment`): they are not results about `clear`.
+- `truthful`, `truthful_nonneg`: bidding one's true value is a dominant strategy, with never-negative utility.
 
-`spec/TestAuction.v` : scénarios calculés par `vm_compute` (égalités, réserve, offre unique, liste vide).
+`spec/TestAuction.v`: scenarios computed with `vm_compute` (ties, reserve, single bid, empty list).
 
-Jalon 2, implantation bedrock2 (RV32IM, sans axiome, détails dans [docs/implantation.md](docs/implantation.md)) : `auc_clear` (`src/AuctionCode.v`) balaie les offres en un passage (`auc_step`, `auc_scan`) ; `auc_clear_ok` (`proofs/AucStep.v`) : la mémoire finale contient le codage de `clear r l` (drapeau, position du gagnant, prix). 140 instructions (560 octets) ; test croisé de 6 000 enchères, RV32IM sous qemu-user ou QEMU système (`tools/auction-test`) et exécution sur le RTL du binaire produit par le compilateur prouvé (`tools/auction-rtl`).
+Milestone 2, bedrock2 implementation (RV32IM, axiom-free, details in [docs/implantation.en.md](docs/implantation.en.md)): `auc_clear` (`src/AuctionCode.v`) scans the bids in one pass (`auc_step`, `auc_scan`); `auc_clear_ok` (`proofs/AucStep.v`): the final memory holds the encoding of `clear r l` (flag, winner position, price). 140 instructions (560 bytes); cross-test on 6,000 auctions, RV32IM under qemu-user or system QEMU (`tools/auction-test`) and execution on the RTL of the binary produced by the verified compiler (`tools/auction-rtl`).
 
-Jalon 4, prix uniforme pour K objets identiques, une unité par offre (`spec/Uniform.v`, sans axiome, `spec/TestUniform.v`) : les K meilleures offres atteignant la réserve gagnent (égalité : la plus ancienne) et paient la (K+1)-ième offre, ou la réserve si elle est plus haute.
-- `uprice_clearing`, `clearing_unique`, `uprice_least_equilibrium` : le prix est le plus petit prix d'équilibre du marché à partir de la réserve (les prix d'équilibre forment en général un intervalle).
-- `supply`, `no_waste` : au plus K gagnants ; s'il reste une unité, toute offre atteignant la réserve gagne.
-- `winner_pays`, `loser_below` : un gagnant ne paie pas plus que son offre ; un perdant (réserve atteinte) n'a pas offert plus que le prix.
-- `efficient` : la somme des offres gagnantes est maximale parmi les attributions d'au plus K unités à des offres atteignant la réserve.
-- `utruthful`, `utruthful_nonneg` : pour un enchérisseur à une seule offre, la sincérité est une stratégie dominante.
-- `uclear_one` : K = 1 redonne `clear`.
-- Contre-exemple (`u_reduction`) : un enchérisseur qui demande deux unités gagne à réduire sa demande.
+Milestone 4, uniform price for K identical items, one unit per bid (`spec/Uniform.v`, axiom-free, `spec/TestUniform.v`): the K highest bids meeting the reserve win (ties: earliest first) and pay the (K+1)-th bid, or the reserve if higher.
+- `uprice_clearing`, `clearing_unique`, `uprice_least_equilibrium`: the price is the lowest market-clearing price at or above the reserve (market-clearing prices form an interval in general).
+- `supply`, `no_waste`: at most K winners; if a unit is left, every bid meeting the reserve wins.
+- `winner_pays`, `loser_below`: a winner pays at most its bid; a loser meeting the reserve did not bid more than the price.
+- `efficient`: the sum of winning bids is maximal among allocations of at most K units to bids meeting the reserve.
+- `utruthful`, `utruthful_nonneg`: for a bidder with a single bid, truthfulness is a dominant strategy.
+- `uclear_one`: K = 1 gives back `clear`.
+- Counterexample (`u_reduction`): a bidder demanding two units gains by reducing its demand.
 
-Implantation bedrock2 du prix uniforme (sans axiome) : `uni_clear` (`src/UniformCode.v`) compte le rang de chaque offre par un balayage de la liste (temps quadratique) ; `uni_clear_ok` (`proofs/UniformStep.v`) : la mémoire finale contient le prix `uprice K r l` et, pour chaque offre, le drapeau `wins K r l j`. 230 instructions (920 octets) ; test croisé de 6 000 enchères, RV32IM sous qemu-user (`tools/uniform-test`).
+bedrock2 implementation of the uniform price (axiom-free): `uni_clear` (`src/UniformCode.v`) counts the rank of each bid by scanning the list (quadratic time); `uni_clear_ok` (`proofs/UniformStep.v`): the final memory holds the price `uprice K r l` and, for each bid, the flag `wins K r l j`. 230 instructions (920 bytes); cross-test on 6,000 auctions, RV32IM under qemu-user (`tools/uniform-test`).
 
-## Modèle
-Offres `(enchérisseur, montant)` en entiers naturels, dans l'ordre d'arrivée ; le gagnant est désigné par sa position dans la liste. Égalité : la première offre maximale gagne. Réserve atteinte : montant ≥ réserve.
+## Model
+Bids `(bidder, amount)` in natural numbers, in arrival order; the winner is designated by its position in the list. Ties: the first maximal bid wins. Reserve met: amount ≥ reserve.
 
-## Compilation
-Spécification : `bash scripts/build.sh` (Rocq 9.2, switch opam `riscv-verified`, sous `scripts/rocq-guard.py`). Code bedrock2 et preuves : `F=<fiat-crypto construit> bash scripts/build-impl.sh` (il fournit bedrock2, le compilateur, riscv-coq et coqutil).
+## Building
+Specification: `bash scripts/build.sh` (Rocq 9.2, opam switch `riscv-verified`, under `scripts/rocq-guard.py`). bedrock2 code and proofs: `F=<built fiat-crypto> bash scripts/build-impl.sh` (it provides bedrock2, the compiler, riscv-coq and coqutil).
 
-## Limites
-Offres traitées indépendamment (pas de collusion ni de fausses identités ; la vérité du prix uniforme suppose une seule offre par enchérisseur), pas d'engagement cryptographique des offres scellées, implantation limitée aux montants, réserve, nombres d'offres et d'unités < 2^32, théorème de correction du compilateur non instancié sur ces fonctions (le binaire n'est pas couvert par les théorèmes), binaire du prix uniforme non exécuté sur le RTL (détails dans [docs/implantation.md](docs/implantation.md)).
+## Limits
+Bids are treated independently (no collusion or false identities; uniform-price truthfulness assumes one bid per bidder), no cryptographic commitment of the sealed bids, the implementations are limited to amounts, reserve, bid and unit counts < 2^32, the compiler correctness theorem is not instantiated on these functions (the theorems do not cover the binary), the uniform-price binary has not run on the RTL (details in [docs/implantation.en.md](docs/implantation.en.md)).
 
-## Licence
-[Apache License 2.0](LICENSE) : usage libre, y compris commercial ; licence de brevets incluse.
+## License
+[Apache License 2.0](LICENSE): free use, commercial included; patent grant included.
