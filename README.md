@@ -29,7 +29,7 @@ One result only, and bidding your true value is the best strategy. Also K identi
 - `feasible`, `winner_highest`: a single winner, a bid of the list; a maximal bid, the earliest one on ties.
 - `no_sale_iff`: no sale exactly when every bid is below the reserve.
 - `price_second`: price = max(reserve, highest other bid); at most the winner's bid, at least the reserve.
-- `budget`: reserve ≤ seller revenue ≤ the winner's bid. "Revenue = price" and "losers pay nothing" hold by the definition of payments (`payment`): they are not results about `clear`.
+- `budget`: in case of a sale, reserve ≤ seller revenue ≤ the winner's bid; without a sale, revenue is zero. "Revenue = price" and "losers pay nothing" hold by the definition of payments (`payment`): they are not results about `clear`.
 - `truthful`, `truthful_nonneg`: bidding one's true value is a dominant strategy, with never-negative utility.
 
 `spec/TestAuction.v`: scenarios computed with `vm_compute` (ties, reserve, single bid, empty list).
@@ -55,6 +55,7 @@ Specification: `bash scripts/build.sh` (Rocq 9.2, opam switch `riscv-verified`, 
 
 ## Limits
 Bids are treated independently (no collusion or false identities; uniform-price truthfulness assumes one bid per bidder), no cryptographic commitment of the sealed bids, the implementations are limited to amounts, reserve, bid and unit counts < 2^32, the compiler correctness theorem is not instantiated on these functions (the theorems do not cover the binary), the uniform-price binary has not run on the RTL (details in [docs/implantation.en.md](docs/implantation.en.md)).
+The proofs were rebuilt from a fresh clone for this release; the emulator (QEMU) and RTL simulation tests were not replayed.
 
 ## License
 [Apache License 2.0](LICENSE): free use, commercial included; patent grant included.

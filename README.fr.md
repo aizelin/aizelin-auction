@@ -29,7 +29,7 @@ Un seul résultat possible, et miser sa vraie valeur est la meilleure stratégie
 - `feasible`, `winner_highest` : un seul gagnant, offre de la liste ; offre maximale, la plus ancienne en cas d'égalité.
 - `no_sale_iff` : pas de vente exactement quand toutes les offres sont sous la réserve.
 - `price_second` : prix = max(réserve, plus haute des autres offres) ; au plus l'offre du gagnant, au moins la réserve.
-- `budget` : la réserve ≤ recette du vendeur ≤ offre du gagnant. « Recette = prix » et « les perdants ne paient rien » tiennent à la définition des paiements (`payment`) : ce ne sont pas des résultats sur `clear`.
+- `budget` : en cas de vente, la réserve ≤ recette du vendeur ≤ offre du gagnant ; sans vente, la recette est nulle. « Recette = prix » et « les perdants ne paient rien » tiennent à la définition des paiements (`payment`) : ce ne sont pas des résultats sur `clear`.
 - `truthful`, `truthful_nonneg` : offrir sa vraie valeur est une stratégie dominante, d'utilité jamais négative.
 
 `spec/TestAuction.v` : scénarios calculés par `vm_compute` (égalités, réserve, offre unique, liste vide).
@@ -55,6 +55,7 @@ Spécification : `bash scripts/build.sh` (Rocq 9.2, switch opam `riscv-verified`
 
 ## Limites
 Offres traitées indépendamment (pas de collusion ni de fausses identités ; la vérité du prix uniforme suppose une seule offre par enchérisseur), pas d'engagement cryptographique des offres scellées, implantation limitée aux montants, réserve, nombres d'offres et d'unités < 2^32, théorème de correction du compilateur non instancié sur ces fonctions (le binaire n'est pas couvert par les théorèmes), binaire du prix uniforme non exécuté sur le RTL (détails dans [docs/implantation.md](docs/implantation.md)).
+Les preuves ont été recompilées depuis un clone neuf pour cette version ; les essais sur émulateur (QEMU) et en simulation RTL n'ont pas été rejoués.
 
 ## Licence
 [Apache License 2.0](LICENSE) : usage libre, y compris commercial ; licence de brevets incluse.
