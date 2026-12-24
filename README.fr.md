@@ -55,7 +55,7 @@ Spécification : `bash scripts/build.sh` (Rocq 9.2, switch opam `riscv-verified`
 
 ## Limites
 Offres traitées indépendamment (pas de collusion ni de fausses identités ; la vérité du prix uniforme suppose une seule offre par enchérisseur), pas d'engagement cryptographique des offres scellées, implantation limitée aux montants, réserve, nombres d'offres et d'unités < 2^32, théorème de correction du compilateur non instancié sur ces fonctions (le binaire n'est pas couvert par les théorèmes), binaire du prix uniforme non exécuté sur le RTL (détails dans [docs/implantation.md](docs/implantation.md)).
-Les preuves ont été recompilées depuis un clone neuf pour cette version ; les essais sur émulateur (QEMU) et en simulation RTL n'ont pas été rejoués.
+Les preuves ont été recompilées depuis un clone neuf pour cette version et les essais sur émulateur (qemu-user) et en simulation RTL ont été rejoués.
 
 ## Licence
 [Apache License 2.0](LICENSE) : usage libre, y compris commercial ; licence de brevets incluse.

@@ -55,7 +55,7 @@ Specification: `bash scripts/build.sh` (Rocq 9.2, opam switch `riscv-verified`, 
 
 ## Limits
 Bids are treated independently (no collusion or false identities; uniform-price truthfulness assumes one bid per bidder), no cryptographic commitment of the sealed bids, the implementations are limited to amounts, reserve, bid and unit counts < 2^32, the compiler correctness theorem is not instantiated on these functions (the theorems do not cover the binary), the uniform-price binary has not run on the RTL (details in [docs/implantation.en.md](docs/implantation.en.md)).
-The proofs were rebuilt from a fresh clone for this release; the emulator (QEMU) and RTL simulation tests were not replayed.
+The proofs were rebuilt from a fresh clone for this release, and the emulator (qemu-user) and RTL simulation tests were replayed.
 
 ## License
 [Apache License 2.0](LICENSE): free use, commercial included; patent grant included.
