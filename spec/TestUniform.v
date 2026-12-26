@@ -47,6 +47,7 @@ Print Assumptions supply.
 Print Assumptions no_waste.
 Print Assumptions winner_pays.
 Print Assumptions loser_below.
+Print Assumptions earlier_wins.
 Print Assumptions efficient.
 Print Assumptions uclear_one.
 Print Assumptions utruthful.

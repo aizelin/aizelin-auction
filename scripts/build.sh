@@ -9,7 +9,7 @@ python3 scripts/test-check.py
 python3 scripts/check-rocq.py sources spec/*.v
 rm -f spec/*.vo spec/*.vos spec/*.vok   # pas de .vo d'une compilation précédente
 out=$(mktemp); log=$(mktemp); trap 'rm -f "$out" "$log"' EXIT
-for f in spec/Auction.v spec/TestAuction.v spec/AuctionImpl.v spec/Uniform.v spec/TestUniform.v spec/UniformImpl.v; do
+for f in spec/Auction.v spec/TestAuction.v spec/AuctionImpl.v spec/Uniform.v spec/TestUniform.v spec/UniformImpl.v spec/Limits.v spec/UniformEco.v; do
   python3 scripts/rocq-guard.py "${GUARD_KB:-6000000}" rocq compile -Q spec AizelinAuction "$f" > "$out" || { cat "$out"; echo "ECHEC $f"; exit 1; }
   cat "$out" | tee -a "$log"
   python3 scripts/check-rocq.py sortie "$f" "$out" || { echo "ECHEC $f"; exit 1; }

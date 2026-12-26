@@ -14,7 +14,7 @@ mkdir -p "$WORK" && rsync -a --delete --exclude '*.vo*' --exclude '*.glob' "$roo
 log="$WORK/build-impl.log"; : > "$log"
 B=$F/rupicola/bedrock2
 FF="-Q $B/bedrock2/src/bedrock2 bedrock2 -Q $B/bedrock2/src/bedrock2Examples bedrock2Examples -Q $B/compiler/src/compiler compiler -Q $B/deps/riscv-coq/src/riscv riscv -Q $B/deps/coqutil/src/coqutil coqutil -Q spec AizelinAuction -Q src AizelinAuction -Q proofs AizelinAuction"
-ALL="spec/Auction spec/AuctionImpl spec/Uniform spec/UniformImpl src/AuctionCode src/UniformCode proofs/Tactics proofs/MemAuc proofs/Loop proofs/AucStep proofs/UniformStep proofs/AuctionAssumptions proofs/AuctionSize proofs/AuctionC proofs/UniformSize proofs/UniformC proofs/Machine proofs/Binary proofs/BinaryWitness proofs/AuctionE2E proofs/AuctionWitness proofs/UniformE2E proofs/UniformWitness"
+ALL="spec/Auction spec/AuctionImpl spec/Uniform spec/UniformImpl spec/Limits spec/UniformEco src/AuctionCode src/UniformCode proofs/Tactics proofs/MemAuc proofs/Loop proofs/AucStep proofs/UniformStep proofs/AuctionAssumptions proofs/AuctionSize proofs/AuctionC proofs/UniformSize proofs/UniformC proofs/Machine proofs/Binary proofs/BinaryWitness proofs/AuctionE2E proofs/AuctionWitness proofs/UniformE2E proofs/UniformWitness proofs/UniformEcoE2E"
 # NOLOCK=1 : pas de verrou (modules légers : code, Tactics, MemAuc, Loop)
 if [ -z "${NOLOCK:-}" ]; then exec 9>$HOME/rocq-big.lock; flock -w 3300 9 || { echo "verrou occupe"; exit 1; }; fi
 check="$root/scripts/check-rocq.py"; mkdir -p log

@@ -376,6 +376,16 @@ Proof.
   lia.
 Qed.
 
+(* Départage : la plus ancienne d'abord.  Si une offre gagne, toute offre antérieure au moins égale gagne aussi
+   (elle atteint donc la réserve). *)
+Theorem earlier_wins : forall K r l i j, wins K r l j = true -> i < j -> val l j <= val l i ->
+  wins K r l i = true.
+Proof.
+  intros K r l i j W Hij Hv. apply wins_iff in W as (Hj & Hr & Hk). apply wins_iff.
+  split; [lia|]. split; [lia|].
+  pose proof (rk_order l i j Hij Hj) as O. apply Nat.leb_le in Hv. rewrite Hv in O. lia.
+Qed.
+
 (* ---------- Efficacité ---------- *)
 Lemma sum_incl : forall (f : nat -> nat) s t, NoDup s -> incl s t ->
   list_sum (map f s) <= list_sum (map f t).
