@@ -38,5 +38,5 @@ Output of `proofs/AuctionC.v` (`auction_c_out.out`, in the work folder of `scrip
 ## Limits
 - **32-bit bounds**: amounts, reserve and bid count < 2^32 (theorem hypotheses).
 - **Output**: the winner is designated by position; the bidder identity is never read by the code.
-- **Trusted base**: the theorems are about bedrock2 semantics. The correctness theorem of the verified compiler is not instantiated on these functions: no theorem is about the RV32IM binary (placement, stack). The RTL run and the cross-test are tests (6,000 auctions), not a proof of the binary's hardware execution.
+- **Trusted base**: the theorems are about bedrock2 semantics. About the RV32IM binary, the theorems (`proofs/AuctionE2E.v`, `proofs/UniformE2E.v`, see the README) add the verified compiler and the riscv-coq semantics: they cover neither the RTL, the loading, nor the calling code. The RTL run and the cross-test are tests (6,000 auctions), not a proof of the binary's hardware execution.
 - **Model**: natural numbers, bids in arrival order, no cryptographic commitment.

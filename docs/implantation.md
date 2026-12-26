@@ -38,5 +38,5 @@ Sortie de `proofs/AuctionC.v` (`auction_c_out.out`, dans le dossier de travail d
 ## Limites
 - **Bornes de 32 bits** : montants, réserve et nombre d'offres < 2^32 (hypothèses des théorèmes).
 - **Sortie** : le gagnant est désigné par sa position ; l'identité de l'enchérisseur n'est pas lue par le code.
-- **Base de confiance** : les théorèmes portent sur la sémantique bedrock2. Le théorème de correction du compilateur prouvé n'est pas instancié sur ces fonctions : aucun théorème ne porte sur le binaire RV32IM (placement, pile). L'exécution sur le RTL et le test croisé sont des tests (6 000 enchères), non une preuve de l'exécution matérielle du binaire.
+- **Base de confiance** : les théorèmes portent sur la sémantique bedrock2. Sur le binaire RV32IM, les théorèmes (`proofs/AuctionE2E.v`, `proofs/UniformE2E.v`, voir le README) ajoutent le compilateur prouvé et la sémantique riscv-coq : ils ne couvrent ni le RTL, ni le chargement, ni le code appelant. L'exécution sur le RTL et le test croisé sont des tests (6 000 enchères), non une preuve de l'exécution matérielle du binaire.
 - **Modèle** : entiers naturels, offres dans l'ordre d'arrivée, pas d'engagement cryptographique.
