@@ -30,6 +30,8 @@ Local Notation word := (bits 32).
 Section WithParameters.
   Context {mem: map.map word Byte.byte} {mem_ok: map.ok mem}.
   Context {pick_sp: PickSp}.
+  (* Le code n'appelle aucun [interact] : les preuves valent pour toute spécification externe. *)
+  Context {ext_spec: LeakageSemantics.ExtSpec} {ext_spec_ok: LeakageSemantics.ext_spec.ok ext_spec}.
 
   Global Instance spec_of_auc_step : spec_of "auc_step" :=
     fnspec! "auc_step" a st t / (D r : list bid) (x : bid) (bb k p : nat) R,
