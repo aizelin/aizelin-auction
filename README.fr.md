@@ -1,3 +1,5 @@
+> **Ce projet a déménagé** dans [aizelin-modules/auction](https://github.com/aizelin/aizelin-modules/tree/main/auction). Ce dépôt est archivé.
+
 <div align="center">
 
 # aizelin-auction
